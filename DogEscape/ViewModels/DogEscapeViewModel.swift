@@ -201,6 +201,10 @@ final class DogEscapeViewModel: ObservableObject {
         }
     }
 
+    private func manhattanDistance(_ a: GridPos, _ b: GridPos) -> Int {
+        abs(a.row - b.row) + abs(a.col - b.col)
+    }
+
     private func findSmashableWall(grid: [[CellType]], dogPos: GridPos, exitPos: GridPos) -> GridPos? {
         let dirs = [
             GridPos(row: -1, col: 0),
@@ -208,15 +212,17 @@ final class DogEscapeViewModel: ObservableObject {
             GridPos(row: 0, col: -1),
             GridPos(row: 0, col: 1)
         ]
-        let candidates = dirs.map { GridPos(row: dogPos.row + $0.row, col: dogPos.col + $0.col) }
-            .filter { pos in
-                pos.row >= 1 && pos.row < grid.count - 1 &&
+        var candidates: [GridPos] = []
+        for dir in dirs {
+            let pos = GridPos(row: dogPos.row + dir.row, col: dogPos.col + dir.col)
+            if pos.row >= 1 && pos.row < grid.count - 1 &&
                 pos.col >= 1 && pos.col < grid[0].count - 1 &&
-                grid[pos.row][pos.col] == .wall
+                grid[pos.row][pos.col] == .wall {
+                candidates.append(pos)
             }
-        return candidates.min {
-            (abs($0.row - exitPos.row) + abs($0.col - exitPos.col)) <
-            (abs($1.row - exitPos.row) + abs($1.col - exitPos.col))
+        }
+        return candidates.min { a, b in
+            manhattanDistance(a, exitPos) < manhattanDistance(b, exitPos)
         }
     }
 
@@ -235,9 +241,8 @@ final class DogEscapeViewModel: ObservableObject {
                 }
             }
         }
-        return candidates.min {
-            (abs($0.row - exitPos.row) + abs($0.col - exitPos.col)) <
-            (abs($1.row - exitPos.row) + abs($1.col - exitPos.col))
+        return candidates.min { a, b in
+            manhattanDistance(a, exitPos) < manhattanDistance(b, exitPos)
         }
     }
 
