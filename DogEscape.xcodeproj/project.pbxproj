@@ -18,6 +18,7 @@
 		AA0000000000000000000009 /* CustomizeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000009 /* CustomizeView.swift */; };
 		AA000000000000000000000A /* ShopView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000000000000000000000A /* ShopView.swift */; };
 		AA000000000000000000000B /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = BB000000000000000000000B /* Assets.xcassets */; };
+		AA000000000000000000000C /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = BB000000000000000000000D /* LaunchScreen.storyboard */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -34,6 +35,7 @@
 		BB000000000000000000000A /* ShopView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShopView.swift; sourceTree = "<group>"; };
 		BB000000000000000000000B /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		BB000000000000000000000C /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		BB000000000000000000000D /* LaunchScreen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = LaunchScreen.storyboard; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -62,6 +64,7 @@
 				BB0000000000000000000002 /* Theme.swift */,
 				BB000000000000000000000B /* Assets.xcassets */,
 				BB000000000000000000000C /* Info.plist */,
+				BB000000000000000000000D /* LaunchScreen.storyboard */,
 				DD0000000000000000000003 /* Models */,
 				DD0000000000000000000004 /* Data */,
 				DD0000000000000000000005 /* ViewModels */,
@@ -174,6 +177,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				AA000000000000000000000B /* Assets.xcassets in Resources */,
+				AA000000000000000000000C /* LaunchScreen.storyboard in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

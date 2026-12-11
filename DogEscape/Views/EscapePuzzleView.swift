@@ -119,17 +119,18 @@ struct EscapePuzzleView: View {
                 .background(Color(hex: 0xF6EFE7))
                 .cornerRadius(16)
                 .shadow(color: Color.black.opacity(0.08), radius: 4, x: 0, y: 2)
-                .gesture(
-                    DragGesture(minimumDistance: 20)
+                .frame(maxWidth: 320)
+                .highPriorityGesture(
+                    DragGesture(minimumDistance: 15)
                         .onEnded { value in
                             let dx = value.translation.width
                             let dy = value.translation.height
                             if abs(dx) > abs(dy) {
-                                if dx > 20 { viewModel.moveDog(dRow: 0, dCol: 1) }
-                                else if dx < -20 { viewModel.moveDog(dRow: 0, dCol: -1) }
+                                if dx > 15 { viewModel.moveDog(dRow: 0, dCol: 1) }
+                                else if dx < -15 { viewModel.moveDog(dRow: 0, dCol: -1) }
                             } else {
-                                if dy > 20 { viewModel.moveDog(dRow: 1, dCol: 0) }
-                                else if dy < -20 { viewModel.moveDog(dRow: -1, dCol: 0) }
+                                if dy > 15 { viewModel.moveDog(dRow: 1, dCol: 0) }
+                                else if dy < -15 { viewModel.moveDog(dRow: -1, dCol: 0) }
                             }
                         }
                 )
@@ -168,11 +169,11 @@ struct EscapePuzzleView: View {
                     .foregroundColor(.mutedBrown)
                     .padding(.top, 2)
 
-                VStack(spacing: 6) {
+                VStack(spacing: 4) {
                     DPadButton(systemName: "chevron.up") {
                         viewModel.moveDog(dRow: -1, dCol: 0)
                     }
-                    HStack(spacing: 28) {
+                    HStack(spacing: 24) {
                         DPadButton(systemName: "chevron.left") {
                             viewModel.moveDog(dRow: 0, dCol: -1)
                         }
@@ -184,8 +185,10 @@ struct EscapePuzzleView: View {
                         viewModel.moveDog(dRow: 1, dCol: 0)
                     }
                 }
+                .padding(.bottom, 12)
             }
-            .padding(12)
+            .padding(.horizontal, 12)
+            .padding(.vertical, 8)
         }
         .background(Color.creamBg)
         // Win Dialog
@@ -260,9 +263,9 @@ private struct DPadButton: View {
     var body: some View {
         Button(action: action) {
             Image(systemName: systemName)
-                .font(.system(size: 20, weight: .bold))
+                .font(.system(size: 18, weight: .bold))
                 .foregroundColor(.warmOrange)
-                .frame(width: 52, height: 52)
+                .frame(width: 44, height: 44)
                 .background(Color.softPeach)
                 .clipShape(Circle())
                 .shadow(color: Color.black.opacity(0.06), radius: 2, x: 0, y: 1)

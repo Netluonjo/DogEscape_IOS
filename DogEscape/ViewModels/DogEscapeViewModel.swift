@@ -5,6 +5,7 @@ import Combine
 final class DogEscapeViewModel: ObservableObject {
     @Published var uiState = DogEscapeUiState()
     private var patrolTimer: Timer?
+    private var hasStartedMoveInLevel = false
 
     init() {
         loadLevel(0)
@@ -19,7 +20,8 @@ final class DogEscapeViewModel: ObservableObject {
         patrolTimer = Timer.scheduledTimer(withTimeInterval: 0.65, repeats: true) { [weak self] _ in
             Task { @MainActor in
                 guard let self else { return }
-                if self.uiState.activeTab == .escape &&
+                if self.hasStartedMoveInLevel &&
+                    self.uiState.activeTab == .escape &&
                     self.uiState.puzzleStatus == .playing &&
                     !self.uiState.showSimulatedAdDialog {
                     self.advanceGuards()
@@ -35,6 +37,7 @@ final class DogEscapeViewModel: ObservableObject {
     func loadLevel(_ index: Int) {
         let safeIndex = min(max(index, 0), LevelRepository.levels.count - 1)
         let level = LevelRepository.levels[safeIndex]
+        hasStartedMoveInLevel = false
         uiState.currentLevelIndex = safeIndex
         uiState.grid = level.grid
         uiState.dogPos = level.startPos
@@ -48,6 +51,7 @@ final class DogEscapeViewModel: ObservableObject {
 
     func moveDog(dRow: Int, dCol: Int) {
         guard uiState.puzzleStatus == .playing else { return }
+        hasStartedMoveInLevel = true
 
         let nextPos = GridPos(row: uiState.dogPos.row + dRow, col: uiState.dogPos.col + dCol)
         let grid = uiState.grid
@@ -147,6 +151,7 @@ final class DogEscapeViewModel: ObservableObject {
 
     func usePowerUp(_ type: PowerUpType) {
         guard uiState.puzzleStatus == .playing else { return }
+        hasStartedMoveInLevel = true
 
         switch type {
         case .boneSmash:
