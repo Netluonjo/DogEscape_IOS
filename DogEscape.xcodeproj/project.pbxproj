@@ -271,7 +271,7 @@
 
 /* Begin XCConfigurationList section */
 		FF0000000000000000000001 /* Build configuration list for PBXProject "DogEscape" */ = {
-			isa = XCBuildConfigurationList;
+			isa = XCConfigurationList;
 			buildConfigurations = (
 				FF0000000000000000000011 /* Debug */,
 				FF0000000000000000000012 /* Release */,
@@ -280,7 +280,7 @@
 			defaultConfigurationName = Release;
 		};
 		FF0000000000000000000002 /* Build configuration list for PBXNativeTarget "DogEscape" */ = {
-			isa = XCBuildConfigurationList;
+			isa = XCConfigurationList;
 			buildConfigurations = (
 				FF0000000000000000000021 /* Debug */,
 				FF0000000000000000000022 /* Release */,
